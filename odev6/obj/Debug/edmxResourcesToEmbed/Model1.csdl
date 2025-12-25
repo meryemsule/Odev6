@@ -1,0 +1,100 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="dbSinavOgrenci_v2Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="TBLDERSLER">
+    <Key>
+      <PropertyRef Name="DERSID" />
+    </Key>
+    <Property Name="DERSID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="DERSAD" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="TBLNOTLAR" Relationship="Self.FK_TBLNOTLAR_DERS" FromRole="TBLDERSLER" ToRole="TBLNOTLAR" />
+  </EntityType>
+  <EntityType Name="TBLKULUPLER">
+    <Key>
+      <PropertyRef Name="KULUPID" />
+    </Key>
+    <Property Name="KULUPID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="KULUPAD" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="TBLOGRENCI" Relationship="Self.FK_TBLOGRENCI_KULUP" FromRole="TBLKULUPLER" ToRole="TBLOGRENCI" />
+  </EntityType>
+  <EntityType Name="TBLNOTLAR">
+    <Key>
+      <PropertyRef Name="NOTID" />
+    </Key>
+    <Property Name="NOTID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="DERS" Type="Int32" Nullable="false" />
+    <Property Name="OGRENCI" Type="Int32" Nullable="false" />
+    <Property Name="SINAV1" Type="Int32" />
+    <Property Name="SINAV2" Type="Int32" />
+    <Property Name="SINAV3" Type="Int32" />
+    <Property Name="ORTALAMA" Type="Decimal" Precision="5" Scale="2" />
+    <Property Name="DURUM" Type="Boolean" />
+    <NavigationProperty Name="TBLDERSLER" Relationship="Self.FK_TBLNOTLAR_DERS" FromRole="TBLNOTLAR" ToRole="TBLDERSLER" />
+    <NavigationProperty Name="TBLOGRENCI" Relationship="Self.FK_TBLNOTLAR_OGRENCI" FromRole="TBLNOTLAR" ToRole="TBLOGRENCI" />
+  </EntityType>
+  <EntityType Name="TBLOGRENCI">
+    <Key>
+      <PropertyRef Name="OgrenciID" />
+    </Key>
+    <Property Name="OgrenciID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="OgrenciAd" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="OgrenciSoyad" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="OgrenciFoto" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="KulupID" Type="Int32" />
+    <NavigationProperty Name="TBLKULUPLER" Relationship="Self.FK_TBLOGRENCI_KULUP" FromRole="TBLOGRENCI" ToRole="TBLKULUPLER" />
+    <NavigationProperty Name="TBLNOTLAR" Relationship="Self.FK_TBLNOTLAR_OGRENCI" FromRole="TBLOGRENCI" ToRole="TBLNOTLAR" />
+  </EntityType>
+  <Association Name="FK_TBLNOTLAR_DERS">
+    <End Role="TBLDERSLER" Type="Self.TBLDERSLER" Multiplicity="1" />
+    <End Role="TBLNOTLAR" Type="Self.TBLNOTLAR" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TBLDERSLER">
+        <PropertyRef Name="DERSID" />
+      </Principal>
+      <Dependent Role="TBLNOTLAR">
+        <PropertyRef Name="DERS" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_TBLOGRENCI_KULUP">
+    <End Role="TBLKULUPLER" Type="Self.TBLKULUPLER" Multiplicity="0..1" />
+    <End Role="TBLOGRENCI" Type="Self.TBLOGRENCI" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TBLKULUPLER">
+        <PropertyRef Name="KULUPID" />
+      </Principal>
+      <Dependent Role="TBLOGRENCI">
+        <PropertyRef Name="KulupID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_TBLNOTLAR_OGRENCI">
+    <End Role="TBLOGRENCI" Type="Self.TBLOGRENCI" Multiplicity="1" />
+    <End Role="TBLNOTLAR" Type="Self.TBLNOTLAR" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TBLOGRENCI">
+        <PropertyRef Name="OgrenciID" />
+      </Principal>
+      <Dependent Role="TBLNOTLAR">
+        <PropertyRef Name="OGRENCI" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="dbSinavOgrenci_v2Entities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="TBLDERSLER" EntityType="Self.TBLDERSLER" />
+    <EntitySet Name="TBLKULUPLER" EntityType="Self.TBLKULUPLER" />
+    <EntitySet Name="TBLNOTLAR" EntityType="Self.TBLNOTLAR" />
+    <EntitySet Name="TBLOGRENCI" EntityType="Self.TBLOGRENCI" />
+    <AssociationSet Name="FK_TBLNOTLAR_DERS" Association="Self.FK_TBLNOTLAR_DERS">
+      <End Role="TBLDERSLER" EntitySet="TBLDERSLER" />
+      <End Role="TBLNOTLAR" EntitySet="TBLNOTLAR" />
+    </AssociationSet>
+    <AssociationSet Name="FK_TBLOGRENCI_KULUP" Association="Self.FK_TBLOGRENCI_KULUP">
+      <End Role="TBLKULUPLER" EntitySet="TBLKULUPLER" />
+      <End Role="TBLOGRENCI" EntitySet="TBLOGRENCI" />
+    </AssociationSet>
+    <AssociationSet Name="FK_TBLNOTLAR_OGRENCI" Association="Self.FK_TBLNOTLAR_OGRENCI">
+      <End Role="TBLOGRENCI" EntitySet="TBLOGRENCI" />
+      <End Role="TBLNOTLAR" EntitySet="TBLNOTLAR" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>
